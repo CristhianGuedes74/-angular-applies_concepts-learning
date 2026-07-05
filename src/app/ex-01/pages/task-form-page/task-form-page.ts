@@ -7,6 +7,71 @@ import { Router } from '@angular/router';
 @Component({
   imports: [ReactiveFormsModule],
   templateUrl: './task-form-page.html',
+  styles: [`
+    :host { display: block; min-height: 100vh; width: 100vw }
+    .form-page {
+      min-height: 100vh;
+      background: #f3f4f6;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header { width: 100%; max-width: 520px; margin-bottom: 16px; }
+    .back-btn {
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #374151;
+      transition: all 0.15s ease;
+    }
+    .back-btn:hover { background: #f9fafb; }
+    .task-form {
+      width: 100%;
+      max-width: 520px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .form-header { margin-bottom: 24px; }
+    .form-header h2 { font-size: 20px; font-weight: 600; margin: 0 0 6px 0; color: #111827; }
+    .form-header p { font-size: 14px; color: #6b7280; margin: 0; }
+    .form-body { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 13px; font-weight: 500; color: #374151; }
+    input, select, textarea {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .task-form > button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .task-form > button:hover { background: #1d4ed8; }
+  `],
 })
 export class TaskFormPage {
   private router = inject(Router)

@@ -1,14 +1,12 @@
-<section>
-  <aside>
-    @for(category of categories; track category){
-      <button 
-        [ngClass]="{
-          'text-red-600': (category === selectedCategory())
-        }"
-        (click)="onSelectCategory(category)" type="button"
-      >
-        {{category}} ({{$any(counterTaskByCategory())[category]}})
-      </button>
-    }
-  </aside>
-</section>
+<aside class="category-filter">
+  <span class="filter-label">Filtros</span>
+  @for(category of categories; track category){
+    <button 
+      [class.active]="category === selectedCategory()"
+      (click)="onSelectCategory(category)" 
+      type="button"
+    >
+      {{category}} <span class="count">({{$any(counterTaskByCategory())[category]}})</span>
+    </button>
+  }
+</aside>

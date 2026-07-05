@@ -1,16 +1,12 @@
 <main>
-  <section>
-    <div>
-      <h1>
-        Gestor de Tareas
-      </h1>
+  <header class="page-header">
+    <h1>Gestor de Tareas</h1>
+    <div class="counters">
+      <span><strong>{{counterByCategory().General}}</strong> total</span>
+      <span><strong>{{counterUncompleted()}}</strong> pendientes</span>
     </div>
-    <div>
-      <span>{{counterByCategory().General}}</span>
-      <span>{{counterUncompleted()}}</span>
-    </div>
-  </section>
-    <app-category-selector-component />
-    <app-task-list-component />
-    <app-task-detail-component />
+  </header>
+  <app-category-selector-component />
+  <app-task-list-component />
+  <app-task-detail-component />
 </main>

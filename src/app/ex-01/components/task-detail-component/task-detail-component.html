@@ -1,21 +1,23 @@
-<section>
+<article class="task-detail">
   @if(selectedTask()){
-    <article>
-      <div>
-        <div>
-          <span
-            [ngClass]="{'text-blue-700': selectedTask()?.completed}"
-          >{{selectedTask()?.title}}</span>
-          <span>{{selectedTask()?.category}}</span>
-        </div>
-        <span>{{selectedTask()?.dueDate | date: "dd/MM/yyyy"}}</span>
+    <header>
+      <div class="title-row">
+        <h3 [class.completed]="selectedTask()?.completed">{{selectedTask()?.title}}</h3>
+        <span class="badge">{{selectedTask()?.category}}</span>
       </div>
-      <div>
-        <p>{{selectedTask()?.description}}</p>
-        <span>{{selectedTask()?.priority}}</span>
-      </div>
-    </article>
-  }@else{
-    <p>No hay tarea seleccionada.</p>
+      <span class="due-date">{{selectedTask()?.dueDate | date: "dd 'de' MMM"}}</span>
+    </header>
+    <div class="body">
+      <p>{{selectedTask()?.description || 'Sin descripción'}}</p>
+    </div>
+    <footer>
+      <span class="priority-badge" [class]="selectedTask()?.priority?.toLowerCase()">
+        {{selectedTask()?.priority}}
+      </span>
+    </footer>
+  } @else {
+    <div class="empty">
+      <span>Selecciona una tarea</span>
+    </div>
   }
-</section>
+</article>
