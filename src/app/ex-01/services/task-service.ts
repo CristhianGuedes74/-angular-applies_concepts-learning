@@ -1,40 +1,60 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { CounterTask, Task, TaskDTO } from '../interfaces/task.interface';
+import { isArrayLike } from 'rxjs/internal/util/isArrayLike';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TaskService {
-  private selectedCategory$ignal = signal<string>("Todas")
+  constructor(){
+    effect(() =>{
+      localStorage.setItem("tasks", JSON.stringify(this.tasks$ignals()))
+    })
+  }
+
+  private loadTasks = (): Task[] =>{
+    const saved = localStorage.getItem("tasks")
+    if(!saved){
+      return [
+        {
+          id: 1,
+          title: "Estudiar Angular",
+          category: "Estudio",
+          priority: "Alta",
+          dueDate: new Date("2026-09-03"),
+          description: "Hay que estudiar Angular.",
+          completed: false
+        },
+        {
+          id: 2,
+          title: "Lavar los platos",
+          category: "Personal",
+          priority: "Bajo",
+          dueDate: new Date("2026-09-03"),
+          completed: false
+        },
+        {
+          id: 3,
+          title: "Aplicar conceptos de Angular",
+          category: "Trabajo",
+          priority: "Alta",
+          dueDate: new Date("2026-09-03"),
+          description: "Hay que saber aplicar conceptos en Angular.",
+          completed: false
+        },
+      ]
+    }
+    try {
+      return JSON.parse(saved) as Task[]
+    } catch (error) {
+      console.error("Error en cargar las Tareas.");
+      return []
+    }
+  }
+
+  private selectedCategory$ignal = signal<string>("General")
   private selectedTask$ignal = signal<Task | null>(null)
-  private tasks$ignals = signal<Task[]>([
-    {
-      id: 1,
-      title: "Estudiar Angular",
-      category: "Estudio",
-      priority: "Alta",
-      dueDate: new Date("2026-09-03"),
-      description: "Hay que estudiar Angular.",
-      completed: false
-    },
-    {
-      id: 2,
-      title: "Lavar los platos",
-      category: "Personal",
-      priority: "Bajo",
-      dueDate: new Date("2026-09-03"),
-      completed: false
-    },
-    {
-      id: 3,
-      title: "Aplicar conceptos de Angular",
-      category: "Trabajo",
-      priority: "Alta",
-      dueDate: new Date("2026-09-03"),
-      description: "Hay que saber aplicar conceptos en Angular.",
-      completed: false
-    },
-  ])
+  private tasks$ignals = signal<Task[]>(this.loadTasks())
 
   readonly tasks = this.tasks$ignals.asReadonly()
   readonly selectedCategory = this.selectedCategory$ignal.asReadonly()
@@ -44,7 +64,7 @@ export class TaskService {
     const category = this.selectedCategory$ignal()
     const allTasks = this.tasks$ignals()
 
-    return (category === "Todas") ? allTasks 
+    return (category === "General") ? allTasks 
       : allTasks.filter((task) => task.category === category)
   })
 
@@ -55,14 +75,14 @@ export class TaskService {
     .filter((task) => !task.completed).length)
 
   readonly counterTaskByCategory = computed<CounterTask>(() =>{
-    const allTasks = this.tasks$ignals()
+    const allTasks = this.tasks$ignals
 
     return {
-      Trabajo: allTasks.filter((task) => task.category === "Trabajo" && !task.completed).length,
-      Estudio: allTasks.filter((task) => task.category === "Estudio" && !task.completed).length,
-      Personal: allTasks.filter((task) => task.category === "Personal" && !task.completed).length,
-      Urgente: allTasks.filter((task) => task.category === "Urgente" && !task.completed).length,
-      Todas: allTasks.length,
+      Trabajo: allTasks().filter((task) => task.category === "Trabajo" && !task.completed).length,
+      Estudio: allTasks().filter((task) => task.category === "Estudio" && !task.completed).length,
+      Personal: allTasks().filter((task) => task.category === "Personal" && !task.completed).length,
+      Urgente: allTasks().filter((task) => task.category === "Urgente" && !task.completed).length,
+      General: allTasks().filter((task) => !task.completed).length,
     }
   })
 
@@ -70,19 +90,20 @@ export class TaskService {
     this.selectedCategory$ignal.set(category)
     this.selectedTask$ignal.set(null)
   }
-
+  
   setSelectedTask = (task: Task | null): void =>{
     this.selectedTask$ignal.set(task)
+    console.log(this.selectedTask());
   }
 
   addtask = (task: TaskDTO): void =>{
     const newTask: Task = {
       id: this.tasks$ignals().length + 1,
       title: task.title,
-      category: task.category || 'Personal',
+      category: task.category || 'General',
       priority: task.priority || "Regular",
-      description: task.description,
-      dueDate: task.dueDate,
+      description: task.description || "",
+      dueDate: task.dueDate! || null,
       completed: false
     }
 
@@ -90,8 +111,8 @@ export class TaskService {
   }
 
   toggleTask = (id: number): void =>{
-    this.tasks$ignals.update((task) =>
-      task.map((t) => (t.id === id) ? {... t, completed: !t.completed}: t))
+    this.tasks$ignals.update((tasks) =>
+      tasks.map((task) => (task.id === id) ? {... task, completed: !task.completed}: task))
 
     const currentSelected = this.selectedTask$ignal()
 
@@ -117,4 +138,20 @@ export class TaskService {
       this.selectedTask$ignal.set(updatedTask)
     }
   }
+
+  onLocalStorage = effect(()=>{
+    const isLocal = localStorage.getItem("tasks")
+
+    if(!isLocal){
+      const tasks = this.tasks$ignals
+      localStorage.setItem("tasks", JSON.stringify(tasks()))
+      return
+    }
+
+    const tasksArray: Task[] = JSON.parse(isLocal)
+
+    if(!isArrayLike(tasksArray)) return
+
+    this.tasks$ignals.set(tasksArray)
+  })
 }

@@ -1,3 +1,46 @@
 <section>
-  <p>task-form-page works!</p>
+  <div>
+    <button (click)="handlerBackNavegate()" type="button">Regresar</button>
+  </div>
+  <form [formGroup]="taskForm">
+    <div>
+      <span>Crea una nueva tarea</span>
+      <span>Completa los campos para crear una nueva tarea.</span>
+    </div>
+    <section>
+      <div>
+        <label for="title">Título: </label>
+        <input formControlName="title" type="text" name="title" id="title"
+          placeholder="Ej: Aprender Programación..."
+        >
+      </div>
+      <div>
+        <label for="priority">Prioridad: </label>
+        <select formControlName="priority" name="priority" id="priority">
+          @for(priority of priorities; track $index){
+            <option [value]="priority">{{priority}}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label for="category">Categoría: </label>
+        <select formControlName="category" name="category" id="category">
+          @for(category of categories; track $index){
+            <option [value]="category">{{category}}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label for="description">Descripción: </label>
+        <textarea formControlName="description" name="description"
+          id="description" placeholder="Ej: Debo de entender conceptos de Programación Reactiva..."
+        ></textarea>
+      </div>
+      <div>
+        <label for="dueDate">Fecha límite: </label>
+        <input formControlName="dueDate" type="date" name="dueDate" id="dueDate">
+      </div>
+    </section>
+    <button (click)="onSubmit()" type="button">Agregar</button>
+  </form>
 </section>

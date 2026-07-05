@@ -1,8 +1,8 @@
 export interface Task{
   id: number,
   title: string
-  category: "Trabajo" | "Estudio" | "Personal" | "Urgente" | "Todas"
-  priority: "Alta" | "Regular" | "Bajo"
+  category: Category
+  priority: Priority
   dueDate?: Date
   description?: string
   completed: boolean
@@ -13,15 +13,16 @@ export interface CounterTask {
   Estudio: number
   Personal: number
   Urgente: number
-  Todas: number
+  General: number
 }
 
 export interface TaskDTO{
   title: string
-  category: "Trabajo" | "Estudio" | "Personal" | "Urgente" | "Todas"
-  priority: "Alta" | "Regular" | "Bajo"
-  dueDate?: Date
+  category?: Category
+  priority?: Priority
+  dueDate?: Date | null
   description?: string
 }
 
-// export type Category = "Trabajo" | "Estudio" | "Personal" | "Urgente" | "Todas"
+export type Category = "Trabajo" | "Estudio" | "Personal" | "Urgente" | "General"
+export type Priority = "Alta" | "Regular" | "Bajo"

@@ -1,3 +1,14 @@
 <section>
-  <p>category-selector-component works!</p>
+  <aside>
+    @for(category of categories; track category){
+      <button 
+        [ngClass]="{
+          'text-red-600': (category === selectedCategory())
+        }"
+        (click)="onSelectCategory(category)" type="button"
+      >
+        {{category}} ({{$any(counterTaskByCategory())[category]}})
+      </button>
+    }
+  </aside>
 </section>

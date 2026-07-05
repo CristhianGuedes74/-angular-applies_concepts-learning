@@ -1,3 +1,21 @@
-<main>
-  <p>task-detail-component works!</p>
-</main>
+<section>
+  @if(selectedTask()){
+    <article>
+      <div>
+        <div>
+          <span
+            [ngClass]="{'text-blue-700': selectedTask()?.completed}"
+          >{{selectedTask()?.title}}</span>
+          <span>{{selectedTask()?.category}}</span>
+        </div>
+        <span>{{selectedTask()?.dueDate | date: "dd/MM/yyyy"}}</span>
+      </div>
+      <div>
+        <p>{{selectedTask()?.description}}</p>
+        <span>{{selectedTask()?.priority}}</span>
+      </div>
+    </article>
+  }@else{
+    <p>No hay tarea seleccionada.</p>
+  }
+</section>

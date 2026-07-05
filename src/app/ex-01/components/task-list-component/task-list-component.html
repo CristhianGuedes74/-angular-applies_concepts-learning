@@ -1,3 +1,30 @@
 <section>
-  <p>task-list-component works!</p>
+  <div>
+    <button
+      class="cursor-pointer"
+      (click)="handlerNavegateToForm()" type="button"
+    >Agregar</button>
+  </div>
+  <article>
+    @for(task of tasks(); track task.id){
+      <section (click)="onSelectTask(task)">
+        <div>
+          <input type="checkbox" [checked]="task.completed" name="title"
+            (click)="$event.stopPropagation()" (change)="onToggleTask(task.id)"
+          >
+          <span>{{task.title}}</span>
+        </div>
+        <div>
+          <span>{{task.priority}}</span>
+          <span>{{task.category}}</span>
+        </div>
+        <div>
+          <span>{{task.dueDate | date: "dd/MM/yyyy"}}</span>
+        </div>
+      </section>
+    } @empty {
+      <p>No hay tareas...</p>
+    }
+    <!-- <pre>{{tasks() | json}}</pre> -->
+  </article>
 </section>
