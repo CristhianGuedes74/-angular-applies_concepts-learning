@@ -1,6 +1,5 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { CounterTask, Task, TaskDTO } from '../interfaces/task.interface';
-import { isArrayLike } from 'rxjs/internal/util/isArrayLike';
 
 @Injectable({
   providedIn: 'root',
@@ -138,20 +137,4 @@ export class TaskService {
       this.selectedTask$ignal.set(updatedTask)
     }
   }
-
-  onLocalStorage = effect(()=>{
-    const isLocal = localStorage.getItem("tasks")
-
-    if(!isLocal){
-      const tasks = this.tasks$ignals
-      localStorage.setItem("tasks", JSON.stringify(tasks()))
-      return
-    }
-
-    const tasksArray: Task[] = JSON.parse(isLocal)
-
-    if(!isArrayLike(tasksArray)) return
-
-    this.tasks$ignals.set(tasksArray)
-  })
 }
