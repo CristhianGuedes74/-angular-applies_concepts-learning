@@ -42,12 +42,18 @@ export class ManagerListV2TaskPage {
   counterByCategory = this.taskService.counterTaskByCategory
   counterUncompleted = this.taskService.counterUncompletedTask
 
-  selectedCategory = this.taskService.selectedCategory()
-  selectedTask = this.taskService.selectedTask()
+  tasks = this.taskService.filteredTasks
+  selectedCategory = this.taskService.selectedCategory
+  selectedTask = this.taskService.selectedTask
+  // newTask = signal<TaskDTOv2 | null>(null)
 
   onCategorySelected = (category: string): void =>{
     this.taskService.setCategory(category)
   }
+
+  /* onAddTask = (): void =>{
+    this.taskService.addtask(this.newTask())
+  } */
 
   onTaskSelected = (task: TaskV2): void =>{
     this.taskService.setSelectedTask(task)

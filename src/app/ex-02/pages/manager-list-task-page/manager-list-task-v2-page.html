@@ -6,7 +6,9 @@
       <span><strong>{{counterUncompleted()}}</strong> pendientes</span>
     </div>
   </header>
-  <app-category-selector-component />
-  <app-task-list-component />
-  <app-task-detail-component />
+  <app-category-selector-component [counterTaskByCategory]="counterByCategory()"
+    (selectedCategory)="onCategorySelected($event)" />
+  <app-task-list-component [tasks]="tasks()" (taskId)="onToggleTask($event)"
+    (selectedTask)="onTaskSelected($event)" />
+  <app-task-detail-component [selectedTask]="selectedTask()" />
 </main>

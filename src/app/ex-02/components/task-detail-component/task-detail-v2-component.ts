@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { TaskV2Service } from '../../services/task-v2-service';
+import { TaskV2 } from '../../interfaces/task-v2.interface';
 
 @Component({
   selector: 'app-task-detail-component',
@@ -69,6 +69,5 @@ import { TaskV2Service } from '../../services/task-v2-service';
   `],
 })
 export class TaskDetailV2Component {
-  private taskService = inject(TaskV2Service)
-  selectedTask = this.taskService.selectedTask
+  selectedTask = input.required<TaskV2 | null>()
 }

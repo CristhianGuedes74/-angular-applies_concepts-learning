@@ -1,6 +1,5 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { CounterTaskV2, TaskV2, TaskDTOv2 } from '../interfaces/task-v2.interface';
-import { isArrayLike } from 'rxjs/internal/util/isArrayLike';
 
 @Injectable({
   providedIn: 'root',

@@ -1,7 +1,6 @@
 import { NgClass } from "@angular/common"
-import { Component, inject } from "@angular/core"
-import { TaskV2Service } from "../../services/task-v2-service"
-import { CategoryV2 } from "../../interfaces/task-v2.interface"
+import { Component, input, output, signal } from "@angular/core"
+import { CategoryV2, CounterTaskV2 } from "../../interfaces/task-v2.interface"
 
 @Component({
   selector: 'app-category-selector-component',
@@ -47,14 +46,22 @@ import { CategoryV2 } from "../../interfaces/task-v2.interface"
   `],
 })
 export class CategorySelectorV2Component {
-  private taskService = inject(TaskV2Service)
+  private selectedCategory$ignal = signal<string>("General")
+  selectedCategoryLocal = this.selectedCategory$ignal.asReadonly()
 
-  selectedCategory = this.taskService.selectedCategory
-  counterTaskByCategory = this.taskService.counterTaskByCategory
+  selectedCategory = output<string>()
+  counterTaskByCategory = input<CounterTaskV2>({
+    Estudio: 0,
+    General: 0,
+    Personal: 0,
+    Trabajo: 0,
+    Urgente: 0
+  })
   
   categories: CategoryV2[] = ['General', 'Estudio' , 'Personal', 'Trabajo', 'Urgente']
 
-  onSelectCategory = (category: string): void =>{
-    this.taskService.setCategory(category)
+  selectCategory = (category: string): void =>{
+    this.selectedCategory$ignal.set(category)
+    this.selectedCategory.emit(category)
   }
 }

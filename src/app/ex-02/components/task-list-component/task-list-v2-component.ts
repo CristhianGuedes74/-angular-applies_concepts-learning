@@ -1,5 +1,4 @@
-import { Component, inject } from '@angular/core';
-import { TaskV2Service } from '../../services/task-v2-service';
+import { Component, inject, input, output } from '@angular/core';
 import { DatePipe, JsonPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { TaskV2 } from '../../interfaces/task-v2.interface';
@@ -87,17 +86,17 @@ import { TaskV2 } from '../../interfaces/task-v2.interface';
 })
 export class TaskListV2Component {
   private router = inject(Router)
-  private taskService = inject(TaskV2Service)
 
-  tasks = this.taskService.filteredTasks
-  selectedTask = this.taskService.selectedTask
+  tasks = input.required<TaskV2[]>()
+  selectedTask = output<TaskV2>()
+  taskId = output<number>()
 
   onToggleTask = (id: number): void =>{
-    this.taskService.toggleTask(id)
+    this.taskId.emit(id)
   }
 
   onSelectTask = (task: TaskV2): void =>{
-    this.taskService.setSelectedTask(task)
+    this.selectedTask.emit(task)
   }
 
   handlerNavegateToForm = (): void =>{

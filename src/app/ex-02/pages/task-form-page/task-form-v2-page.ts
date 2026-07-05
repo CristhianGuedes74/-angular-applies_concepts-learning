@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoryV2, PriorityV2, TaskDTOv2 } from '../../interfaces/task-v2.interface';
-import { TaskV2Service } from '../../services/task-v2-service';
 import { Router } from '@angular/router';
+import { TaskV2Service } from '../../services/task-v2-service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -77,7 +77,9 @@ export class TaskFormV2Page {
   private router = inject(Router)
   private taskService = inject(TaskV2Service)
   private fb = inject(FormBuilder)
-
+  
+  task = output<TaskDTOv2 | null>()
+  
   taskForm = this.fb.group({
     title: ["", [Validators.minLength(3), Validators.maxLength(55), Validators.required]],
     category: ["General", Validators.required],
@@ -102,6 +104,7 @@ export class TaskFormV2Page {
       description: form.description || undefined,
     }
 
+    // this.task.emit(newTask)
     this.taskService.addtask(newTask)
     this.taskForm.reset({
       category: "General",
