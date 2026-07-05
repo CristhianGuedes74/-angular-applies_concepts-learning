@@ -1,0 +1,51 @@
+<main class="form-page">
+  <header>
+    <button class="back-btn" (click)="handlerBackNavegate()">← Regresar</button>
+  </header>
+  
+  <form [formGroup]="taskForm" class="task-form">
+    <div class="form-header">
+      <h2>Nueva Tarea</h2>
+      <p>Completa los campos para crear una nueva tarea.</p>
+    </div>
+    
+    <div class="form-body">
+      <div class="form-group">
+        <label for="title">Título</label>
+        <input formControlName="title" type="text" id="title" placeholder="Ej: Aprender Programación...">
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="priority">Prioridad</label>
+          <select formControlName="priority" id="priority">
+            @for(priority of priorities; track $index){
+              <option [value]="priority">{{priority}}</option>
+            }
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="category">Categoría</label>
+          <select formControlName="category" id="category">
+            @for(category of categories; track $index){
+              <option [value]="category">{{category}}</option>
+            }
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="dueDate">Fecha límite</label>
+        <input formControlName="dueDate" type="date" id="dueDate">
+      </div>
+      
+      <div class="form-group">
+        <label for="description">Descripción</label>
+        <textarea formControlName="description" id="description" placeholder="Ej: Debo entender conceptos de Programación Reactiva..."></textarea>
+      </div>
+    </div>
+    
+    <button type="button" (click)="onSubmit()">Crear Tarea</button>
+  </form>
+</main>

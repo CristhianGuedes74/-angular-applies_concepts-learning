@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ManagerListTaskPage } from './ex-01/pages/manager-list-task-page/manager-list-task-page';
+import { ManagerListV2TaskPage } from './ex-02/pages/manager-list-task-page/manager-list-task-v2-page';
 
 export const routes: Routes = [
   {
@@ -9,15 +9,17 @@ export const routes: Routes = [
   },
   {
     path: "task",
-    component: ManagerListTaskPage,
-    title: "Getor de Tareas",
+    component: ManagerListV2TaskPage,
+    title: "Getor de Tareas V2",
   },
   {
     path: "task/new",
-    loadComponent: () => import("./ex-01/pages/task-form-page/task-form-page").then((com) => com.TaskFormPage)
+    loadComponent: () => import("./ex-02/pages/task-form-page/task-form-v2-page")
+      .then((com) => com.TaskFormV2Page)
   },
   {
     path: "task/:id",
-    loadComponent: () => import("./ex-01/components/task-detail-component/task-detail-component").then((com) => com.TaskDetailComponent)
+    loadComponent: () => import("./ex-02/components/task-detail-component/task-detail-v2-component")
+      .then((com) => com.TaskDetailV2Component)
   }
 ];

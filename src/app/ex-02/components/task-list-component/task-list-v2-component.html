@@ -1,0 +1,35 @@
+<section class="task-list">
+  <header>
+    <h2>Tareas</h2>
+    <button (click)="handlerNavegateToForm()">+ Nueva</button>
+  </header>
+  <article>
+    @for(task of tasks(); track task.id){
+      <div 
+        class="task-card"
+        [class.completed]="task.completed"
+        (click)="onSelectTask(task)"
+      >
+        <input 
+          type="checkbox" 
+          [checked]="task.completed" 
+          (click)="$event.stopPropagation()" 
+          (change)="onToggleTask(task.id)"
+        >
+        <div class="task-info">
+          <span class="task-title">{{task.title}}</span>
+          <div class="task-meta">
+            <span class="badge priority">{{task.priority}}</span>
+            <span class="badge category">{{task.category}}</span>
+          </div>
+        </div>
+        <span class="task-date">{{task.dueDate | date: "dd/MM/yy"}}</span>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>No hay tareas</p>
+        <span>Crea una nueva tarea para comenzar</span>
+      </div>
+    }
+  </article>
+</section>
